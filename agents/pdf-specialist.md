@@ -61,7 +61,14 @@ model: sonnet
   **添付を持つ文書を PDF/A-4 にするなら pdfa-4f** — 素の pdfa-4 は添付ファイル自身が
   PDF/A であることを要求するため（veraPDF `ISO 19005-4:2020 6.9-3`）、CSV/JSON 同梱は非適合になる。
 - 内容の真偽は判定しない。判定するのは真正性（原本性・完全性）と規格適合のみ。
-- writer には必ず**絶対パスの outputPath** を渡す（base64 溢れ防止）。
+- writer には必ず **outputFile**（出力フォルダーからの相対のファイル名。例 `report.pdf`）を渡す
+  （base64 溢れ防止）。絶対パスと `..` は断られる（writer 0.35.0〜。`outputPath` は受け付けない）。
+  書いたファイルの絶対パスは応答の `path` に入る。読み戻しと採点にはその値を渡す。
+- reader・verify・writer は、利用者が設定したフォルダーの中だけを読み書きする。入力は、その中の
+  絶対パスか、そこからの相対パスで渡す。`INVALID_ARGUMENT` の `detail.reason` が
+  `LOCATIONS_NOT_SET`（フォルダーが未設定）・`OUTSIDE_LOCATIONS`（フォルダーの外）のときは、
+  別のパスを探して回り込まず、利用者に設定（`~/.config/pdf-agent-stack/config.json` の
+  `inputDirs`・`outputDir`）を依頼して止まる。
 - 署名済み PDF の編集は preserveSignatures（増分更新）を第一候補にする。
   allowBreakingSignatures は利用者の明示の同意なしに使わない。
 

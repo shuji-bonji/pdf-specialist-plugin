@@ -35,6 +35,7 @@ later** (v2.1.143+ for enable/disable to propagate to dependencies).
 
 | Variable | Server | Required | Purpose |
 |---|---|---|---|
+| `PDF_INPUT_DIRS`, `PDF_OUTPUT_DIR` (or the config file) | pdf-reader, pdf-verify, pdf-writer | **Yes** (reader 0.35.0+, verify 0.36.0+, writer 0.35.0+) | The folders to read (absolute, separated by `:`, or `;` on Windows) and the one folder pdf-writer writes to. Without them every tool call that takes a file path is refused (`INVALID_ARGUMENT`, `LOCATIONS_NOT_SET`). When the servers are started by the MCP plugins this plugin depends on, write `{"inputDirs": ["/absolute/folder"], "outputDir": "/absolute/folder"}` to `~/.config/pdf-agent-stack/config.json`, which the three servers share |
 | `PDF_SPEC_DIR` | pdf-spec | Yes, to use pdf-spec | Directory holding the specification PDF corpus. Without it pdf-spec fails to start; the other three servers and both Skills still work |
 | `PDF_SPEC_CACHE_DIR` | pdf-spec | Optional | Where pdf-spec v0.5.0+ keeps its on-disk index cache (default `${XDG_CACHE_HOME:-~/.cache}/pdf-spec-mcp`). The first `search_spec` / full `get_requirements` on a spec builds an index (6–14 s); every later server process reads it back in under a second. `PDF_SPEC_CACHE=off` disables it |
 | `PDF_VERIFY_VERAPDF` | pdf-verify | Optional | Path to the veraPDF executable. Falls back to a PATH lookup, then to the built-in rule subset |
@@ -125,7 +126,7 @@ Ask the main agent as you normally would; the description's triggers route the w
 
 1. **Never override a verdict** — `evaluate_policy` and veraPDF decide; the agent only explains
 2. **Keep declaration and conformance apart** — after any `ensure_*`, run `validate_conformance` with the matching flavour
-3. **Absolute paths, always `outputPath`** — otherwise a few MB of PDF comes back as millions of characters of base64
+3. **Always `outputFile`** — a file name relative to the output folder (writer 0.35.0+); otherwise a few MB of PDF comes back as millions of characters of base64
 4. **Say what was skipped** — anything an unconnected MCP would have covered is reported as not checked, not as fine
 5. **Answer in two layers** — a machine-readable summary, then a report for a human
 

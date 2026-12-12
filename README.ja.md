@@ -33,6 +33,7 @@ pdf-specialist-plugin/
 
 | 変数 | 対象 | 必須 | 内容 |
 |---|---|---|---|
+| `PDF_INPUT_DIRS`・`PDF_OUTPUT_DIR`（または設定ファイル） | pdf-reader・pdf-verify・pdf-writer | **必須**（reader 0.35.0〜、verify 0.36.0〜、writer 0.35.0〜） | 読むフォルダー（絶対パス。`:` 区切り、Windows は `;`）と、writer が書くフォルダー。設定が無いと、ファイルのパスを取る呼び出しはすべて断られる（`INVALID_ARGUMENT`・`LOCATIONS_NOT_SET`）。この plugin のように依存の MCP プラグインがサーバーを起動する場合は、3 サーバー共通の `~/.config/pdf-agent-stack/config.json` に `{"inputDirs": ["/絶対/パス"], "outputDir": "/絶対/パス"}` を書く |
 | `PDF_SPEC_DIR` | pdf-spec | pdf-spec を使うなら必須 | 仕様 PDF コーパスのディレクトリ。未設定だと pdf-spec は起動失敗するが、他 3 サーバと Skill は動作する |
 | `PDF_SPEC_CACHE_DIR` | pdf-spec | 任意 | pdf-spec v0.5.0+ が索引のディスクキャッシュを置く場所（既定 `${XDG_CACHE_HOME:-~/.cache}/pdf-spec-mcp`）。仕様ごとの初回の `search_spec` / 全走査の `get_requirements` は索引を構築し（6〜14 秒）、以後のサーバプロセスは 1 秒未満で読み戻す。`PDF_SPEC_CACHE=off` で無効 |
 | `PDF_VERIFY_VERAPDF` | pdf-verify | 任意 | veraPDF 実行パス。無ければ PATH 探索 → 内蔵ルールに縮退 |
@@ -116,7 +117,7 @@ pdf-specialist-plugin/
 
 1. **verdict の上書き禁止** — 判定は evaluate_policy / veraPDF。エージェントは解説のみ
 2. **宣言と適合の分離** — ensure_* を呼んだら対応 flavour の validate_conformance を必ず通す
-3. **絶対パス + outputPath 必須** — base64 溢れ（数 MB → 数百万文字）を防ぐ
+3. **outputFile 必須** — 出力フォルダーからの相対のファイル名で渡す（writer 0.35.0〜）。base64 溢れ（数 MB → 数百万文字）を防ぐ
 4. **縮退の明示** — 未接続 MCP の項目は「未実施」と明記
 5. **二層応答** — 機械可読サマリ + 人間向けレポート
 

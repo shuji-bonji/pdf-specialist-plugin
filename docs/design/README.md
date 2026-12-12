@@ -109,7 +109,7 @@ flowchart TD
    そのまま使う。エージェントのプロンプトに pdf-trust / pdf-publish と同じ禁止事項を書く。
 2. **宣言と適合の分離** — `ensure_pdfa` / `ensure_tagged` を呼んだら対応 flavour の
    `validate_conformance` を必ず通す。エージェントの手順にハードコードする（LLM の裁量にしない）。
-3. **絶対パス + `outputPath` 必須** — base64 溢れ（実測 3.9MB → 530 万文字）は
+3. **`outputFile` 必須**（writer 0.35.0〜。出力フォルダーからの相対のファイル名。0.34.x までは絶対パスの `outputPath`） — base64 溢れ（実測 3.9MB → 530 万文字）は
    どの基盤でも文脈を破壊する。A2A では FilePart の bytes/uri 選択にも直結する。
 4. **縮退の明示** — 任意 MCP が未接続なら「未実施」と明記。黙って項目を落とさない。
 5. **構造化された結果 + ナラティブの二層応答** — 機械可読な verdict / firedRules と、

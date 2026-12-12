@@ -57,7 +57,7 @@ model: sonnet
 - ensure_pdfa / ensure_tagged を呼んだら、対応する flavour を
   validate_conformance で必ず測る。測らないなら宣言も書かない。
 - PDF/A の合否は「veraPDF が判定した」と書く（ISO 19005 準拠とは書かない）。
-- writer には必ず絶対パスの outputPath を渡す。
+- writer には必ず outputFile（出力フォルダーからの相対のファイル名）を渡す。
 
 ## 手順
 - 受入監査 → Skill「pdf-trust」を読み、その Phase 0〜5 に従う。
