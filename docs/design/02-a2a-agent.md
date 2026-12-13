@@ -104,7 +104,7 @@ AgentCard はクライアント LLM が委譲判断に読む唯一の文書な�
 stateDiagram-v2
     [*] --> submitted: message/send（PDF + 依頼）
     submitted --> working: Executor 起動
-    working --> input_required: パスワード・trust_anchors・profile が必要
+    working --> input_required: パスワード・profile が必要
     input_required --> working: クライアントが追加情報を送信
     working --> completed: Artifact 返却（verdict JSON・Report md・生成 PDF）
     working --> failed: verify 未接続・品質ゲート不成立
@@ -112,8 +112,15 @@ stateDiagram-v2
 ```
 
 - **`input-required` の使いどころ**が A2A 化の利点。pdf-trust Phase 0 の
-  「trust_anchors はあるか」「暗号化 PDF のパスワードは」、pdf-publish Phase 0 の
+  「暗号化 PDF のパスワードは」「どのプロファイルか」、pdf-publish Phase 0 の
   「品質ゲート水準はどれか」を、対話中断ではなく**プロトコル上の状態**として表現できる。
+- **信頼アンカーは `input-required` では受け取れない。** pdf-verify-mcp 0.36.0 から、
+  信頼アンカーはツールの引数ではなく、サーバーの起動時の設定
+  （環境変数 `PDF_VERIFY_TRUST_ANCHORS` か、設定ファイルの `trustAnchors`）になった。
+  クライアントがメッセージで送った証明書を、Executor が verify に渡す経路は無い。
+  A2A エージェントでは、どの CA を信頼するかは、エージェントを動かす側が verify に設定する。
+  設定が無いときの応答は `trust: not_evaluated`、設定されたアンカーに行き着かない文書は
+  `untrusted` で、Executor はこの値を Artifact にそのまま書く。
 - **Artifact は二層で返す**（README §4-5）:
   `application/json`（verdict / firedRules / engine / 規則数 — 機械可読）と
   `text/markdown`（Trust / Publish Report — 人間可読）を別 Artifact にする。
