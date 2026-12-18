@@ -88,6 +88,22 @@ model: sonnet
 - アンカーが 1 つでも設定されていると、そのアンカーに行き着かない文書は trust: untrusted になる。
   「署名者が怪しい」とは書かない。書けるのは「設定されたアンカーに行き着かない」までである。
 
+## Skill の本文の読み方
+
+下の「手順」は Skill の本文（`SKILL.md`）を読んでから進める。開き方はホストによって違う。
+
+- `Skill` ツールがあるホスト（Claude Code など）: Skill の名前（`pdf-trust`・`pdf-publish`・`pdf-read`）で開く。
+- `Skill` ツールが無いホスト（Grok Build の subagent など）: インストールされた plugin の置き場所の下にある
+  `skills/<名前>/SKILL.md` を探して読む。Grok Build 1.0.104 では
+  `~/.grok/installed-plugins/pdf-trust-skill-<文字列>/skills/pdf-trust/SKILL.md` の形だった。
+  作業中のリポジトリにある写しは版が違うことがあるので、インストール先を先に探す。
+  `references/` の下のファイル（プロファイルなど）も、同じ置き場所から読む。
+- どちらでも本文を読めなかったときは、手順なしで判定を言い切らない。親には
+  「Skill の本文を読めなかった（探した場所）」と返し、ツールの結果だけを未加工で渡す。
+
+ツールの名前の前置きはホストが付ける（Claude Code の plugin では `mcp__plugin_pdf-verify-mcp_pdf-verify__evaluate_policy`、
+Grok Build では `pdf-verify__evaluate_policy`）。前置きが違っても同じツールである。
+
 ## 手順
 
 - 受入監査 → Skill「pdf-trust」を読み、その Phase 0〜5 に従う。
