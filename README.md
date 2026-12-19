@@ -73,8 +73,8 @@ MCP plugins installed as dependencies, not by this plugin. Their `plugin.json` f
   v0.29.0 stops cutting JSON at a character count. pdf-trust v0.8.1 / v0.8.2 read these
 - pdf-reader-mcp **v0.10.0+** recommended — `locate_objects` (object number → page and rectangle),
   which is what turns that diff into a location. **v0.11.0+** adds the other direction:
-  `extract_structured_text` with `include_bbox` locates a *structure element*, so "annotate this
-  paragraph" needs no coordinate from the user either.
+  `extract_structured_text` with `includeBbox` (`include_bbox` up to v0.38.x) locates a
+  *structure element*, so "annotate this paragraph" needs no coordinate from the user either.
   **v0.14.0+ recommended for reading** — every text-returning tool now carries `scope`, saying
   which of the two readings behind its answer were done (taking the characters off the page, and
   observing whether those characters have a route to Unicode). A field whose reading did not
@@ -83,7 +83,10 @@ MCP plugins installed as dependencies, not by this plugin. Their `plugin.json` f
   the server.
   **v0.15.1+ recommended for encrypted documents** — from v0.15.0 a document whose key can be
   derived from the empty user password is decrypted and read; v0.15.1 stops `summarize`'s `next`
-  from telling the caller to decrypt such a document first
+  from telling the caller to decrypt such a document first.
+  **v0.39.0+ recommended** — v0.39.0 renames the arguments to camelCase, and the agent names
+  `includeBbox`. v0.39.0 and v0.40.0 still accept the old name `include_bbox` and append a notice
+  to the response.
 - pdf-writer-mcp **v0.15.0+** recommended — `preserveSignatures`, `tag_form_fields`.
   **v0.16.0+** adds PDF 2.0 output and the PDF/A-4 / PDF/A-4f containers (`ensure_pdfa` `flavour`).
   **v0.21.1+** makes `ensure_tagged` return the "claims, not checked" warning on success as well
@@ -110,8 +113,8 @@ Each MCP plugin connects with `@latest`, so these are normally satisfied. No ver
 pinned in `dependencies` (see below).
 
 > The 2026-08-27 releases **reject an argument the input schema does not declare** (until then it
-> was silently dropped). The only argument this agent names is `include_bbox` on
-> `extract_structured_text`, which is declared — **nothing in this plugin needs to change.**
+> was silently dropped). The only argument this agent names is `includeBbox` on
+> `extract_structured_text` (`include_bbox` up to reader v0.38.x), which is declared.
 
 ## Usage
 

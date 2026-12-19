@@ -36,7 +36,7 @@ model: sonnet
   途中で座標を変換しない。**変換したくなったら経路を間違えている。**
   - 「**オブジェクト 27** はどこか」（差分が渡してくるのはこれ）→ `locate_objects`
   - 「**この段落 / この見出し** はどこか」（人間が指摘したいのはこれ）→
-    `extract_structured_text` の `include_bbox`。要素ごと・**ページごとに 1 矩形**
+    `extract_structured_text` の `includeBbox`（reader 0.38.x 以前は `include_bbox`）。要素ごと・**ページごとに 1 矩形**
 - **`basis` は必ず転記する。** 強さの違う主張を同じ顔で示さないための機構であって装飾ではない。
   - `annotation-rect` / `text-extent` — 正確、または実測
   - `page-content-stream` — **ページ全体**であって変更箇所ではない

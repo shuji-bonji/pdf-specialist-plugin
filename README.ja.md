@@ -69,7 +69,7 @@ pdf-specialist-plugin/
   v0.29.0 で JSON を文字数で切らなくなった。pdf-trust は v0.8.1 / v0.8.2 がこれを読む）
 - pdf-reader-mcp **v0.10.0+** 推奨（`locate_objects` = オブジェクト番号 → ページ + 矩形。
   上の差分を位置に落とすのに要る）／**v0.11.0+** で逆方向も揃う
-  （`extract_structured_text` の `include_bbox` = **構造要素** → 矩形。
+  （`extract_structured_text` の `includeBbox`（v0.38.x 以前は `include_bbox`）= **構造要素** → 矩形。
   「この段落に注釈」も人間が座標を指定せずに済む）／
   **読み取りには v0.14.0+ 推奨** —— テキストを返すツールが `scope` を載せるようになった。
   その答えの背後にある 2 つの読み（ページから文字を取り出すこと・その文字が Unicode に
@@ -79,7 +79,9 @@ pdf-specialist-plugin/
   ページでサーバを止めずに、そのページだけ止めて理由を出す／
   **暗号化文書の読み取りには v0.15.1+ 推奨** —— v0.15.0 から、空の利用者パスワードで鍵が導ける
   暗号化文書を復号して読む。v0.15.1 で、そうした文書に `summarize` の `next` が
-  「先に復号せよ」と誤って助言していたのが直った
+  「先に復号せよ」と誤って助言していたのが直った／
+  **v0.39.0+ 推奨** —— v0.39.0 で引数の名前が camelCase になり、エージェントは `includeBbox` で書いている。
+  v0.39.0・v0.40.0 は旧名の `include_bbox` も受け付け、応答の最後に案内を足す
 - pdf-writer-mcp **v0.15.0+** 推奨（preserveSignatures / tag_form_fields）。
   **v0.16.0+** で PDF 2.0 出力と PDF/A-4 / PDF/A-4f の器付け（`ensure_pdfa` の `flavour`）が入った／
   **v0.21.1+** で `ensure_tagged` が成功時にも「宣言を書いただけで適合は測っていない」warning を返す
@@ -102,8 +104,8 @@ pdf-specialist-plugin/
 各 MCP プラグインが `@latest` で接続するため通常は満たされる。`dependencies` にバージョン範囲は固定していない（下記）。
 
 > 2026-08-27 のリリースは、**宣言に無い引数を拒否する**ようになった（それまでは黙って捨てられていた）。
-> このエージェントが名指しする引数は `extract_structured_text` の `include_bbox` だけで、
-> 宣言済みであることを確認済み。**このプラグインに変更は要らない。**
+> このエージェントが名指しする引数は `extract_structured_text` の `includeBbox`（reader 0.38.x 以前は
+> `include_bbox`）だけで、宣言済みであることを確認済み。
 
 ## 使い方
 
